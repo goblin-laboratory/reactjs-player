@@ -46,7 +46,7 @@ export default ({ getVideoElement, src, config, onMsgChange }) => {
       return;
     }
     const target = ref.current.src;
-    await getFlvjs('https://unpkg.com/flv.js/dist/flv.min.js');
+    await getFlvjs('https://unpkg.com/flv.js@1.6.2/dist/flv.min.js');
     if (!global.flvjs || !ref.current || ref.current.src !== target) {
       debug('useFlvjs: 加载 hls.js 失败或者 src 已经变更');
       return;

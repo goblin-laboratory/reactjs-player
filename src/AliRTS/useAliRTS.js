@@ -53,7 +53,7 @@ export default ({ getVideoElement, src, config, onMsgChange }) => {
 
   React.useEffect(() => {
     const play = async () => {
-      await getAliRTS('https://unpkg.com/aliyun-rts-sdk');
+      await getAliRTS('https://unpkg.com/aliyun-rts-sdk@2.15.0/dist/aliyun-rts-sdk.js');
       if (!global.AliRTS || ref.current !== src) {
         debug('useAliRTS: 加载 AliRTS 失败或者 src 已经变更');
         return;
