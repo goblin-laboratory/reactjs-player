@@ -6,6 +6,7 @@ import { Scrollbars } from 'react-custom-scrollbars';
 
 import Hls from 'hls.js';
 import flvjs from 'flv.js';
+import mpegts from 'mpegts.js';
 import { AliRTS } from 'aliyun-rts-sdk/dist/aliyun-rts-sdk-without-adapter.js';
 import ReactjsPlayer from 'reactjs-player';
 // import grindPlayerSwf from 'reactjs-player/dist/GrindPlayer.swf';
@@ -20,6 +21,7 @@ import './App.css';
 // const ReactPlayerContext = ReactjsPlayer.ReactPlayerContext;
 global.Hls = Hls;
 global.flvjs = flvjs;
+global.mpegts = mpegts;
 global.AliRTS = AliRTS;
 
 const delay = (timeout) =>
@@ -47,9 +49,9 @@ const getSupportedList = (ua) => {
       src: 'artc://a.lcdn.opensight.cn/alicdn/LULAyun4Q0ibCpSuj1vSrw?auth_key=1687020149-0-0-fc7129da8b191fb3c1c08805ca5fa3ee',
       type: '',
     },
-    {
-      key: 'flvjs',
-      kernel: 'flvjs',
+    ...['flvjs', 'mpegtsjs'].map((kernel) => ({
+      key: kernel,
+      kernel,
       live: true,
       src: 'http://192.168.0.221/flv_srs/quick/OAyEgozBSTqNC4Ou8SZk_A.flv',
       type: 'video/x-flv',
@@ -60,7 +62,7 @@ const getSupportedList = (ua) => {
         stashInitialSize: 16 * 1024,
         fixAudioTimestampGap: false,
       },
-    },
+    })),
     {
       key: 'hlsjs',
       kernel: 'hlsjs',
@@ -209,7 +211,7 @@ const App = React.memo(() => {
               }}
             >
               <PlaybackRate></PlaybackRate>
-              {'flvjs' === info.kernel && info.live && <FouceLive></FouceLive>}
+              {'video/x-flv' === info.type && info.live && <FouceLive></FouceLive>}
             </ReactjsPlayer>
           )}
         </div>

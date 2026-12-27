@@ -29,6 +29,7 @@ props 参考 video 属性： https://developer.mozilla.org/zh-CN/docs/Web/HTML/E
 | `'srswebrtc'`  | 代码库内置，后续独立成单独的 npm 包                  |
 | `'hlsjs'`      | use [hls.js](https://github.com/video-dev/hls.js) |
 | `'flvjs'`      | use [flv.js](https://github.com/bilibili/flv.js)  |
+| `'mpegtsjs'`   | use [mpegts.js](https://github.com/xqq/mpegts.js) |
 | `'native'`     | use native video                                  |
 
 **controls**
@@ -45,7 +46,7 @@ props 参考 video 属性： https://developer.mozilla.org/zh-CN/docs/Web/HTML/E
 
 | Prop                 | Description                                          |
 | -------------------- | ---------------------------------------------------- |
-| `onKernelError`      | fire when flv.js / hls.js error                      |
+| `onKernelError`      | fire when flv.js, mpegts.js or hls.js reports an error |
 | --                   | --                                                   |
 
 ## GrindPlayer
