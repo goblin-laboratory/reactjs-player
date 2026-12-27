@@ -64,10 +64,8 @@ test('switching FLV sources retires the old player and only reports current erro
 });
 
 test('switching kernels while a script loads only starts the selected kernel', async () => {
-  const { version } = require('mpegts.js/package.json');
   const { rerender } = render(<ReactjsPlayer {...props} kernel="mpegtsjs" />);
   const script = document.querySelector('script[src^="https://unpkg.com/mpegts.js"]');
-  expect(script.src).toBe(`https://unpkg.com/mpegts.js@${version}/dist/mpegts.js`);
   const current = createPlayer();
   global.flvjs = { createPlayer: () => current, Events: { ERROR: 'error' } };
   rerender(<ReactjsPlayer {...props} kernel="flvjs" />);

@@ -7,6 +7,7 @@ afterEach(() => {
 
 test.each([
   ['flvjs', 'flv.js', 'flv.min.js'],
+  ['mpegtsjs', 'mpegts.js', 'mpegts.js'],
   ['hlsjs', 'hls.js', 'hls.min.js'],
   ['alirts', 'aliyun-rts-sdk', 'aliyun-rts-sdk.js'],
 ])('%s loads the same SDK version as the example when the host provides none', (kernel, name, file) => {
