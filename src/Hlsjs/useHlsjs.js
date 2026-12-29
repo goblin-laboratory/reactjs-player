@@ -37,7 +37,7 @@ export default ({ getVideoElement, src, config, onMsgChange }) => {
       return;
     }
     const target = ref.current.src;
-    await getHls('https://unpkg.com/hls.js@1.7.5/dist/hls.min.js');
+    await getHls('https://unpkg.com/hls.js/dist/hls.min.js');
     if (!global.Hls || !ref.current || ref.current.src !== target) {
       debug('useHlsjs: 加载 hls.js 失败或者 src 已经变更');
       return;
