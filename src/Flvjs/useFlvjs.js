@@ -1,78 +1,103 @@
 import React from 'react';
 
-const getLibrary = (name, src) =>
+const getFlvjs = (src) =>
   new Promise((resolve) => {
-    if (global[name]) {
-      resolve(global[name]);
+    if (global.flvjs) {
+      resolve(global.flvjs);
       return;
     }
     const script = global.document.createElement('script');
-    script.onload = () => resolve(global[name]);
-    script.onerror = () => resolve(global[name]);
+    global.document.body.appendChild(script);
+    script.onload = () => resolve(global.flvjs);
+    script.onerror = () => resolve(global.flvjs);
     script.async = true;
     script.src = src;
-    global.document.body.appendChild(script);
   });
 
-export default ({ kernel, getVideoElement, src, config, onMsgChange }) => {
-  const ref = React.useRef({ config, onMsgChange });
+// eslint-disable-next-line no-console
+const debug = console.error;
+
+export default ({ getVideoElement, src, config, onMsgChange }) => {
+  const ref = React.useRef({});
+
+  const cleanup = React.useCallback(() => {
+    if (!ref.current) {
+      return;
+    }
+    if (ref.current.player) {
+      try {
+        ref.current.player.pause();
+      } catch (errMsg) {}
+      try {
+        ref.current.player.unload();
+      } catch (errMsg) {}
+      try {
+        ref.current.player.detachMediaElement();
+      } catch (errMsg) {}
+      try {
+        ref.current.player.destroy();
+      } catch (errMsg) {}
+      ref.current.player = null;
+    }
+  }, []);
+
+  const loadSource = React.useCallback(async () => {
+    if (!ref.current || !ref.current.src) {
+      return;
+    }
+    const target = ref.current.src;
+    await getFlvjs('https://unpkg.com/flv.js/dist/flv.min.js');
+    if (!global.flvjs || !ref.current || ref.current.src !== target) {
+      debug('useFlvjs: 加载 hls.js 失败或者 src 已经变更');
+      return;
+    }
+    const el = ref.current.getVideoElement();
+    if (!el) {
+      debug('useFlvjs: video 元素不存在');
+      // TOOD: 显示错误
+      return;
+    }
+    const player = global.flvjs.createPlayer({ isLive: true, type: 'flv', url: target }, { ...ref.current.config });
+    if (!player) {
+      return;
+    }
+    ref.current.player = player;
+    player.attachMediaElement(el);
+    player.load();
+    player.on(global.flvjs.Events.ERROR, (type, detail) => {
+      if (ref.current && ref.current.onMsgChange) {
+        ref.current.onMsgChange({ type, detail });
+      }
+    });
+  }, []);
 
   React.useEffect(() => {
-    ref.current = { config, onMsgChange };
-  }, [config, onMsgChange]);
-
-  React.useEffect(() => {
-    ref.current.onMsgChange(null);
-
-    let cancelled = false;
-    let player;
-    const loadSource = async () => {
-      const library =
-        'mpegtsjs' === kernel
-          ? await getLibrary('mpegts', 'https://unpkg.com/mpegts.js@1.8.2/dist/mpegts.js')
-          : await getLibrary('flvjs', 'https://unpkg.com/flv.js@1.6.2/dist/flv.min.js');
-      if (cancelled) {
-        return;
-      }
-      const el = getVideoElement();
-      if (!library || !el) {
-        // eslint-disable-next-line no-console
-        console.error(`useFlvjs: ${kernel} or video element unavailable`);
-        return;
-      }
-      player = library.createPlayer({ isLive: true, type: 'flv', url: src }, { ...ref.current.config });
-      if (!player) {
-        return;
-      }
-      player.on(library.Events.ERROR, (type, detail) => {
-        if (!cancelled) {
-          ref.current.onMsgChange({ type, detail });
-        }
-      });
-      player.attachMediaElement(el);
-      player.load();
+    return () => {
+      cleanup();
+      ref.current = null;
     };
+  }, [cleanup]);
+
+  React.useEffect(() => {
+    if (!ref.current) {
+      return;
+    }
+    ref.current.getVideoElement = getVideoElement;
+    ref.current.config = config;
+    ref.current.onMsgChange = onMsgChange;
+  }, [getVideoElement, config, onMsgChange]);
+
+  React.useEffect(() => {
+    if (!ref.current) {
+      return;
+    }
+    cleanup();
+    ref.current.onMsgChange(null);
+    ref.current.src = src;
     if (src) {
       loadSource();
     }
+  }, [loadSource, cleanup, src]);
 
-    return () => {
-      cancelled = true;
-      if (!player) {
-        return;
-      }
-      try {
-        player.pause();
-      } catch (errMsg) {}
-      try {
-        player.unload();
-      } catch (errMsg) {}
-      try {
-        player.detachMediaElement();
-      } catch (errMsg) {}
-      try {
-        player.destroy();
-      } catch (errMsg) {}
-    };
-  }, [kernel, src, getVideoElement]);
+  return null;
 };

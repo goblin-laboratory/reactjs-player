@@ -67,7 +67,7 @@ const App = () => {
 <ReactjsPlayer kernel="mpegtsjs" live={true} src="/live/channel.flv" type="video/x-flv" />
 ```
 
-组件优先使用页面提供的 `window.mpegts`。如果页面没有提供，组件会按需加载 mpegts.js 1.8.2。
+组件优先使用页面提供的 `window.mpegts`。如果页面没有提供，组件会按需加载 `https://unpkg.com/mpegts.js/dist/mpegts.js`。
 
 ### native: 原生支持 hls 的浏览器上播放录像（iOS/Android）
 

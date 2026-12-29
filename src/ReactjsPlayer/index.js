@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import SRSWebRTC from '../SRSWebRTC';
 import AliRTS from '../AliRTS';
 import Flvjs from '../Flvjs';
+import Mpegtsjs from '../Mpegtsjs';
 import Hlsjs from '../Hlsjs';
 import Native from '../Native';
 import PlayerSkinWapper from '../PlayerSkinWapper';
@@ -63,7 +64,8 @@ const ReactjsPlayer = ({
     <div className={`${styles.reactjsPlayer} ${className}`} ref={playerRef} {...playerProps}>
       {'srswebrtc' === kernel && <SRSWebRTC {...kernelProps} onPlayClick={onPlayClick} />}
       {'alirts' === kernel && <AliRTS {...kernelProps} />}
-      {('flvjs' === kernel || 'mpegtsjs' === kernel) && <Flvjs kernel={kernel} {...kernelProps} />}
+      {'flvjs' === kernel && <Flvjs {...kernelProps} />}
+      {'mpegtsjs' === kernel && <Mpegtsjs {...kernelProps} />}
       {'hlsjs' === kernel && <Hlsjs {...kernelProps} />}
       {'native' === kernel && <Native {...kernelProps} onPlayClick={onPlayClick} />}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
