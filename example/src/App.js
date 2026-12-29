@@ -49,9 +49,9 @@ const getSupportedList = (ua) => {
       src: 'artc://a.lcdn.opensight.cn/alicdn/LULAyun4Q0ibCpSuj1vSrw?auth_key=1687020149-0-0-fc7129da8b191fb3c1c08805ca5fa3ee',
       type: '',
     },
-    ...['flvjs', 'mpegtsjs'].map((kernel) => ({
-      key: kernel,
-      kernel,
+    {
+      key: 'flvjs',
+      kernel: 'flvjs',
       live: true,
       src: 'http://192.168.0.221/flv_srs/quick/OAyEgozBSTqNC4Ou8SZk_A.flv',
       type: 'video/x-flv',
@@ -62,7 +62,21 @@ const getSupportedList = (ua) => {
         stashInitialSize: 16 * 1024,
         fixAudioTimestampGap: false,
       },
-    })),
+    },
+    {
+      key: 'mpegtsjs',
+      kernel: 'mpegtsjs',
+      live: true,
+      src: 'http://192.168.0.221/flv_srs/quick/OAyEgozBSTqNC4Ou8SZk_A.flv',
+      type: 'video/x-flv',
+      config: {
+        isLive: true,
+        enableStashBuffer: false,
+        autoCleanupSourceBuffer: true,
+        stashInitialSize: 16 * 1024,
+        fixAudioTimestampGap: false,
+      },
+    },
     {
       key: 'hlsjs',
       kernel: 'hlsjs',
