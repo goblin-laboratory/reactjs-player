@@ -6,6 +6,7 @@ import { Scrollbars } from 'react-custom-scrollbars';
 
 import Hls from 'hls.js';
 import flvjs from 'flv.js';
+import mpegts from 'mpegts.js';
 import { AliRTS } from 'aliyun-rts-sdk/dist/aliyun-rts-sdk-without-adapter.js';
 import ReactjsPlayer from 'reactjs-player';
 // import grindPlayerSwf from 'reactjs-player/dist/GrindPlayer.swf';
@@ -20,6 +21,7 @@ import './App.css';
 // const ReactPlayerContext = ReactjsPlayer.ReactPlayerContext;
 global.Hls = Hls;
 global.flvjs = flvjs;
+global.mpegts = mpegts;
 global.AliRTS = AliRTS;
 
 const delay = (timeout) =>
@@ -50,6 +52,20 @@ const getSupportedList = (ua) => {
     {
       key: 'flvjs',
       kernel: 'flvjs',
+      live: true,
+      src: 'http://192.168.0.221/flv_srs/quick/OAyEgozBSTqNC4Ou8SZk_A.flv',
+      type: 'video/x-flv',
+      config: {
+        isLive: true,
+        enableStashBuffer: false,
+        autoCleanupSourceBuffer: true,
+        stashInitialSize: 16 * 1024,
+        fixAudioTimestampGap: false,
+      },
+    },
+    {
+      key: 'mpegtsjs',
+      kernel: 'mpegtsjs',
       live: true,
       src: 'http://192.168.0.221/flv_srs/quick/OAyEgozBSTqNC4Ou8SZk_A.flv',
       type: 'video/x-flv',
@@ -209,7 +225,7 @@ const App = React.memo(() => {
               }}
             >
               <PlaybackRate></PlaybackRate>
-              {'flvjs' === info.kernel && info.live && <FouceLive></FouceLive>}
+              {'video/x-flv' === info.type && info.live && <FouceLive></FouceLive>}
             </ReactjsPlayer>
           )}
         </div>

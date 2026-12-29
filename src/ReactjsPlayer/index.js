@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import SRSWebRTC from '../SRSWebRTC';
 import AliRTS from '../AliRTS';
 import Flvjs from '../Flvjs';
+import Mpegtsjs from '../Mpegtsjs';
 import Hlsjs from '../Hlsjs';
 import Native from '../Native';
 import PlayerSkinWapper from '../PlayerSkinWapper';
@@ -64,6 +65,7 @@ const ReactjsPlayer = ({
       {'srswebrtc' === kernel && <SRSWebRTC {...kernelProps} onPlayClick={onPlayClick} />}
       {'alirts' === kernel && <AliRTS {...kernelProps} />}
       {'flvjs' === kernel && <Flvjs {...kernelProps} />}
+      {'mpegtsjs' === kernel && <Mpegtsjs {...kernelProps} />}
       {'hlsjs' === kernel && <Hlsjs {...kernelProps} />}
       {'native' === kernel && <Native {...kernelProps} onPlayClick={onPlayClick} />}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
@@ -117,7 +119,7 @@ const ReactjsPlayer = ({
 };
 
 ReactjsPlayer.propTypes = {
-  kernel: PropTypes.oneOf(['srswebrtc', 'alirts', 'flvjs', 'hlsjs', 'native']).isRequired,
+  kernel: PropTypes.oneOf(['srswebrtc', 'alirts', 'flvjs', 'mpegtsjs', 'hlsjs', 'native']).isRequired,
   live: PropTypes.bool.isRequired,
   config: PropTypes.object,
   onKernelError: PropTypes.func,

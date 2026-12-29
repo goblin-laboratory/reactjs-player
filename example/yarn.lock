@@ -2,6 +2,34 @@
 # yarn lockfile v1
 
 
+"@aliyun-sls/web-base@0.2.9":
+  version "0.2.9"
+  resolved "https://registry.npmjs.org/@aliyun-sls/web-base/-/web-base-0.2.9.tgz#4dc503f66a0c90863917fe548a8b18e349b1eb2c"
+  integrity sha512-ywCyyx7hqtAhOmuOjXu/gVQw6rPiig8HxshnUmT2VYkD9WAE7y4LeG8Yh6Lzh+5KA8ep+IzPa46WhOGiOFwDjw==
+  dependencies:
+    "@aliyun-sls/web-types" "0.2.9"
+
+"@aliyun-sls/web-track-base@0.2.9":
+  version "0.2.9"
+  resolved "https://registry.npmjs.org/@aliyun-sls/web-track-base/-/web-track-base-0.2.9.tgz#8e852af93f8d8c6d7fe37ef2e5c9b92595a82ae4"
+  integrity sha512-iEMpU60HoLiAA0Ihgl+t6WWjMTJ9Z7NsRGDhijaJmv/9N5Iwmpcc/A85XmqBG3QzfkF1HjTbzQwmE8x7QsFMlQ==
+  dependencies:
+    "@aliyun-sls/web-types" "0.2.9"
+
+"@aliyun-sls/web-track-browser@^0.2.6":
+  version "0.2.9"
+  resolved "https://registry.npmjs.org/@aliyun-sls/web-track-browser/-/web-track-browser-0.2.9.tgz#a53f5f1a8146488fe3f670d841cec0d455b0549b"
+  integrity sha512-XyyFXCaGvcyHFwHCM07X+KN8tfK3tOvdVqgA29bf0l0yysnhX5rgtwZF7v/tHMKLk+LVk2r0wGkSOMcF+ZVFIQ==
+  dependencies:
+    "@aliyun-sls/web-base" "0.2.9"
+    "@aliyun-sls/web-track-base" "0.2.9"
+    "@aliyun-sls/web-types" "0.2.9"
+
+"@aliyun-sls/web-types@0.2.9":
+  version "0.2.9"
+  resolved "https://registry.npmjs.org/@aliyun-sls/web-types/-/web-types-0.2.9.tgz#c6a108230c1e7ac06657517877d2c0a5f748be95"
+  integrity sha512-QtOG+AHc+e8gdhjObHceGrrWs+k94zQpKZtHYSimG78c6yyZCJMa8nwVpwB2C+Dem4Ca/Y1Rpat8VSvh2uWx5Q==
+
 "@ant-design/colors@^6.0.0":
   version "6.0.0"
   resolved "https://registry.npm.taobao.org/@ant-design/colors/download/@ant-design/colors-6.0.0.tgz#9b9366257cffcc47db42b9d0203bb592c13c0298"
@@ -2384,15 +2412,26 @@ ajv@^8.0.1:
     require-from-string "^2.0.2"
     uri-js "^4.2.2"
 
-aliyun-rts-sdk@^2.2.9:
-  version "2.2.9"
-  resolved "https://registry.npmjs.org/aliyun-rts-sdk/-/aliyun-rts-sdk-2.2.9.tgz#83af04a692707b580292d17921119687d85dfd96"
-  integrity sha512-cVii70aY1QYKX1Sy8ADnqpg+31QHKbuDriqzGw+gvJToOo+nFyQsdexoyV2cmpxlhbCMa52o3L/0pDyVjH6LEQ==
+aliyun-peerconnection-core@^0.7.10:
+  version "0.7.10"
+  resolved "https://registry.npmjs.org/aliyun-peerconnection-core/-/aliyun-peerconnection-core-0.7.10.tgz#37f5a74065c3ef62a6cf7c3f5ee1670852411261"
+  integrity sha512-2HT6sGWQ7PXR8kJJJmdd/4UNbhlKvxoMefNp7ftVHFXvwcx5RAfY73BjprGQPPcO0KfmVXOwmzXMFMbY6eiJJg==
   dependencies:
+    safe-json-stringify "^1.2.0"
+    sdp-transform "^2.14.1"
+
+aliyun-rts-sdk@2.15.0:
+  version "2.15.0"
+  resolved "https://registry.npmjs.org/aliyun-rts-sdk/-/aliyun-rts-sdk-2.15.0.tgz#1811068e856c571ea9cc76f30dc1c1960a0258ba"
+  integrity sha512-lgNRzC81ruo6cfvUcZkFA4AAKZPQ7xDgdnT3NArb5Q45DFxzWGIGGCBiIvpTjZz62Kr82AKY0G+hVJmNoxXMaA==
+  dependencies:
+    "@aliyun-sls/web-track-browser" "^0.2.6"
+    aliyun-peerconnection-core "^0.7.10"
     axios "^0.21.0"
-    media-device "1.1.11"
+    media-device "^1.4.2"
+    safe-json-stringify "^1.2.0"
     url-search-params-polyfill "^8.1.0"
-    useragent-utils "^1.2.0"
+    useragent-utils "^1.3.1"
     webrtc-adapter "^7.7.0"
 
 alphanum-sort@^1.0.0:
@@ -4919,7 +4958,7 @@ eventemitter3@^4.0.0:
   resolved "https://registry.nlark.com/eventemitter3/download/eventemitter3-4.0.7.tgz#2de9b68f6528d5644ef5c59526a1b4a07306169f"
   integrity sha1-Lem2j2Uo1WRO9cWVJqG0oHMGFp8=
 
-events@^3.0.0:
+events@^3.0.0, events@^3.3.0:
   version "3.3.0"
   resolved "https://registry.npm.taobao.org/events/download/events-3.3.0.tgz?cache=0&sync_timestamp=1614444838320&other_urls=https%3A%2F%2Fregistry.npm.taobao.org%2Fevents%2Fdownload%2Fevents-3.3.0.tgz#31a95ad0a924e2d2c419a813aeb2c4e878ea7400"
   integrity sha1-Mala0Kkk4tLEGagTrrLE6HjqdAA=
@@ -5251,7 +5290,7 @@ flush-write-stream@^1.0.0:
     inherits "^2.0.3"
     readable-stream "^2.3.6"
 
-flv.js@^1.6.2:
+flv.js@1.6.2:
   version "1.6.2"
   resolved "https://registry.npmjs.org/flv.js/-/flv.js-1.6.2.tgz#fa3340fe3f7ee01d3977f7876aee66b8436e5922"
   integrity sha512-xre4gUbX1MPtgQRKj2pxJENp/RnaHaxYvy3YToVVCrSmAWUu85b9mug6pTXF6zakUjNP2lFWZ1rkSX7gxhB/2A==
@@ -5660,10 +5699,10 @@ hex-color-regex@^1.1.0:
   resolved "https://registry.npm.taobao.org/hex-color-regex/download/hex-color-regex-1.1.0.tgz#4c06fccb4602fe2602b3c93df82d7e7dbf1a8a8e"
   integrity sha1-TAb8y0YC/iYCs8k9+C1+fb8aio4=
 
-hls.js@^1.4.6:
-  version "1.4.6"
-  resolved "https://registry.npmjs.org/hls.js/-/hls.js-1.4.6.tgz#928752ef7286259aff8f372d4fa179bf932cac78"
-  integrity sha512-lGv9QfjfjfuGQfLa/28vDFlYWb9Myq5QuvM9qWp5DyElp8jTGMNodTdeAjOLzaA/fN4XHeG+HhTkRGzntwuDZw==
+hls.js@1.7.5:
+  version "1.7.5"
+  resolved "https://registry.npmjs.org/hls.js/-/hls.js-1.7.5.tgz#43ac4c1ee623f1641b59fb9adc43423ea5e11038"
+  integrity sha512-QeE7+eC4fQ5LoeUbfg86tf6M5Nr9LMPMtRCRN42SsKM7AAKGjNULFFlWfKlNZDtBbFBmwQ8VM/pKIcx7TvNE5g==
 
 hmac-drbg@^1.0.1:
   version "1.0.1"
@@ -7319,10 +7358,10 @@ mdn-data@2.0.4:
   resolved "https://registry.nlark.com/mdn-data/download/mdn-data-2.0.4.tgz?cache=0&other_urls=https%3A%2F%2Fregistry.nlark.com%2Fmdn-data%2Fdownload%2Fmdn-data-2.0.4.tgz#699b3c38ac6f1d728091a64650b65d388502fd5b"
   integrity sha1-aZs8OKxvHXKAkaZGULZdOIUC/Vs=
 
-media-device@1.1.11:
-  version "1.1.11"
-  resolved "https://registry.npmjs.org/media-device/-/media-device-1.1.11.tgz#f56b6f7c956972fdccfa1815e948a578536a792b"
-  integrity sha512-9TUCvUDiyV/0MIZ6pgIo3pBc8mVBrfw2FOSXiEqtImBA93Sz3Xy8GU9kprFzBN35X8ErLH1XSpzPp7wjlKSNFA==
+media-device@^1.4.2:
+  version "1.4.3"
+  resolved "https://registry.npmjs.org/media-device/-/media-device-1.4.3.tgz#943565ee8a5fd7fe70f95e01f0e7af95576bd744"
+  integrity sha512-MBPf/r4uO+sdqnpxMEdUgBhOvok4VxvSkoOPOfl/RnzottSS7awtF3HPj0z1kHZYXTLswFJllH5NulzaVpU//A==
   dependencies:
     "@types/node" "^14.14.12"
     lodash "^4.17.20"
@@ -7565,6 +7604,14 @@ move-concurrently@^1.0.1:
     mkdirp "^0.5.1"
     rimraf "^2.5.4"
     run-queue "^1.0.3"
+
+mpegts.js@1.8.2:
+  version "1.8.2"
+  resolved "https://registry.npmjs.org/mpegts.js/-/mpegts.js-1.8.2.tgz#c3e51fb527382923953dc73a10fe0fcd8040974f"
+  integrity sha512-cZYMa5muASH55wrS6JK5IGkUqnCA96c0f+WdnW91jIK9s/N6NzjmTQDJNYg9A5u/G2Q5nj2b3w1Zwzze/9guxA==
+  dependencies:
+    es6-promise "^4.2.8"
+    events "^3.3.0"
 
 ms@2.0.0:
   version "2.0.0"
@@ -10190,6 +10237,11 @@ safe-buffer@>=5.1.0, safe-buffer@^5.0.1, safe-buffer@^5.1.0, safe-buffer@^5.1.1,
   resolved "https://registry.nlark.com/safe-buffer/download/safe-buffer-5.2.1.tgz#1eaf9fa9bdb1fdd4ec75f58f9cdb4e6b7827eec6"
   integrity sha1-Hq+fqb2x/dTsdfWPnNtOa3gn7sY=
 
+safe-json-stringify@^1.2.0:
+  version "1.2.0"
+  resolved "https://registry.npmjs.org/safe-json-stringify/-/safe-json-stringify-1.2.0.tgz#356e44bc98f1f93ce45df14bcd7c01cda86e0afd"
+  integrity sha512-gH8eh2nZudPQO6TytOvbxnuhYBOvDBBLW52tz5q6X58lJcd/tkmqFR+5Z9adS8aJtURSXWThWy/xJtJwixErvg==
+
 safe-regex@^1.1.0:
   version "1.1.0"
   resolved "https://registry.npm.taobao.org/safe-regex/download/safe-regex-1.1.0.tgz#40a3669f3b077d1e943d44629e157dd48023bf2e"
@@ -10286,6 +10338,11 @@ scroll-into-view-if-needed@^2.2.25:
   integrity sha1-WhWy9YpSZCyIyOylhGROAXA9ZFo=
   dependencies:
     compute-scroll-into-view "^1.0.17"
+
+sdp-transform@^2.14.1:
+  version "2.15.0"
+  resolved "https://registry.npmjs.org/sdp-transform/-/sdp-transform-2.15.0.tgz#79d37a2481916f36a0534e07b32ceaa87f71df42"
+  integrity sha512-KrOH82c/W+GYQ0LHqtr3caRpM3ITglq3ljGUIb8LTki7ByacJZ9z+piSGiwZDsRyhQbYBOBJgr2k6X4BZXi3Kw==
 
 sdp@^2.12.0, sdp@^2.6.0:
   version "2.12.0"
@@ -11513,10 +11570,10 @@ use@^3.1.0:
   resolved "https://registry.nlark.com/use/download/use-3.1.1.tgz#d50c8cac79a19fbc20f2911f56eb973f4e10070f"
   integrity sha1-1QyMrHmhn7wg8pEfVuuXP04QBw8=
 
-useragent-utils@^1.2.0:
-  version "1.2.0"
-  resolved "https://registry.npmjs.org/useragent-utils/-/useragent-utils-1.2.0.tgz#4aa5173b6b13198ad001ca82c89e12d4bad37a43"
-  integrity sha512-JLeiV2e45oNON2dSjLy6WiBo3R9sNN8cMTJnHp4T75sJ/F6cR7fWHroa+4r4s6YXaBu3oaUHrWa6UcQ11jabRA==
+useragent-utils@^1.3.1:
+  version "1.3.1"
+  resolved "https://registry.npmjs.org/useragent-utils/-/useragent-utils-1.3.1.tgz#1e02c30970511f8733004e14a993365fb32194f9"
+  integrity sha512-TfdaK9uNA+XJvNZyfWLl2NGwIkJoIbk2j4a9FzGN88TeCUdtsFUH42vbJhAVmk86Qqzb6/T+MtI63TuA+CmCyA==
   dependencies:
     "@types/node" "^14.14.12"
     lodash "^4.17.20"

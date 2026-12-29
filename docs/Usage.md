@@ -59,6 +59,16 @@ const App = () => {
 <ReactjsPlayer kernel="flvjs" live={true} src="http://fms.cntv.lxdns.com/live/flv/channel89.flv" type="video/x-flv" />
 ```
 
+### 用 mpegtsjs 播放 H.264 或 H.265 FLV 直播
+
+将 `kernel="flvjs"` 改为 `kernel="mpegtsjs"`，保留原有的 `src`、`config` 和回调。播放 H.265 需要浏览器和设备支持 HEVC 解码。
+
+```jsx
+<ReactjsPlayer kernel="mpegtsjs" live={true} src="/live/channel.flv" type="video/x-flv" />
+```
+
+组件优先使用页面提供的 `window.mpegts`。如果页面没有提供，组件会按需加载 `https://unpkg.com/mpegts.js/dist/mpegts.js`。
+
 ### native: 原生支持 hls 的浏览器上播放录像（iOS/Android）
 
 ```jsx

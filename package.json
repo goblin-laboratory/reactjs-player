@@ -1,6 +1,6 @@
 {
   "name": "reactjs-player",
-  "version": "2.3.3",
+  "version": "2.5.0-alpha.1",
   "description": "基于 react hooks 的 video 播放组件，结构简单，代码简洁，扩展方便。",
   "keywords": [
     "react",
@@ -17,6 +17,12 @@
   "main": "dist/index.js",
   "module": "dist/index.es.js",
   "browser": "dist/index.umd.js",
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "CHANGELOG.md"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/goblin-laboratory/reactjs-player.git"
