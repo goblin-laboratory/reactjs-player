@@ -31,6 +31,7 @@ test.each([
   await waitFor(() => expect(player.load).toHaveBeenCalled());
   expect(global[name].createPlayer).toHaveBeenCalledWith({ isLive: true, type: 'flv', url: '/a.flv' }, config);
   expect(player.attachMediaElement).toHaveBeenCalledWith(container.querySelector('video'));
+  expect(document.querySelector('script[src^="https://unpkg.com/"]')).toBeNull();
 });
 
 test('switching FLV sources retires the old player and only reports current errors', async () => {
@@ -61,6 +62,27 @@ test('switching FLV sources retires the old player and only reports current erro
   expect(onKernelError).toHaveBeenLastCalledWith(null);
   unmount();
   expect(second.destroy).toHaveBeenCalled();
+});
+
+test('switching kernels on the same source releases the player and ignores its errors', async () => {
+  const first = createPlayer();
+  const second = createPlayer();
+  const onKernelError = jest.fn();
+  global.mpegts = { createPlayer: () => first, Events: { ERROR: 'error' } };
+  global.flvjs = { createPlayer: () => second, Events: { ERROR: 'error' } };
+  const { rerender } = render(<ReactjsPlayer {...props} kernel="mpegtsjs" onKernelError={onKernelError} />);
+  await waitFor(() => expect(first.load).toHaveBeenCalled());
+
+  rerender(<ReactjsPlayer {...props} kernel="flvjs" onKernelError={onKernelError} />);
+  await waitFor(() => expect(second.load).toHaveBeenCalled());
+  expect(first.destroy).toHaveBeenCalledTimes(1);
+  onKernelError.mockClear();
+  act(() => {
+    first.emit('error', 'NetworkError', 'Exception');
+    second.emit('error', 'MediaError', 'CodecUnsupported');
+  });
+  expect(onKernelError).toHaveBeenCalledTimes(1);
+  expect(onKernelError).toHaveBeenCalledWith({ type: 'MediaError', detail: 'CodecUnsupported' });
 });
 
 test('switching kernels while a script loads only starts the selected kernel', async () => {
